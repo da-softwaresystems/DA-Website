@@ -27,7 +27,9 @@ export function FileUpload({ label, id, accept, hint, file, onChange, required, 
         name={id}
         type="file"
         accept={accept}
-        className="sr-only"
+        className="peer sr-only"
+        // Clearing first lets the same file be chosen again after it was removed.
+        onClick={(event) => { event.currentTarget.value = ""; }}
         onChange={(event) => onChange(event.target.files?.[0] ?? null)}
       />
       {file ? (
@@ -42,7 +44,7 @@ export function FileUpload({ label, id, accept, hint, file, onChange, required, 
           </button>
         </div>
       ) : (
-        <label htmlFor={id} className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-dashed border-slate-300 px-4 py-4 text-sm font-medium text-slate-500 transition-colors duration-300 hover:border-brand hover:text-brand">
+        <label htmlFor={id} className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-dashed border-slate-300 px-4 py-4 text-sm font-medium text-slate-500 transition-colors duration-300 hover:border-brand hover:text-brand peer-focus-visible:border-brand peer-focus-visible:ring-4 peer-focus-visible:ring-brand/10">
           <Upload size={16} aria-hidden="true" />
           Choose a file
         </label>

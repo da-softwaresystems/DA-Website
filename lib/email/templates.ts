@@ -11,6 +11,21 @@ const BRAND = {
   mist: "#f4f8fc",
 };
 
+// Support, career, and internship details; empty ones are left out of the email.
+const DETAIL_FIELDS = [
+  ["productName", "Product / System"],
+  ["priority", "Priority"],
+  ["yearsExperience", "Years of Experience"],
+  ["careerLinkedin", "LinkedIn"],
+  ["college", "College / University"],
+  ["degree", "Degree / Branch"],
+  ["graduationYear", "Graduation Year"],
+  ["skills", "Skills"],
+  ["portfolio", "Portfolio / GitHub"],
+  ["internLinkedin", "LinkedIn"],
+  ["whyIntern", "Why Intern With Us"],
+] as const satisfies readonly (readonly [keyof ContactSubmission, string])[];
+
 function inquiryLabel(inquiryType: string): string {
   return INQUIRY_TYPES.find((type) => type.value === inquiryType)?.label ?? inquiryType;
 }
@@ -76,6 +91,7 @@ export function buildCompanyNotificationEmail(
     fieldRow("Preferred Contact Method", data.preferredContact),
     fieldRow("Budget", data.budget),
     fieldRow("Timeline", data.timeline),
+    ...DETAIL_FIELDS.map(([key, detailLabel]) => fieldRow(detailLabel, data[key])),
     fieldRow("Submission Date", meta.submittedAt),
     fieldRow("User Agent", meta.userAgent ?? ""),
   ].join("");
@@ -102,6 +118,7 @@ export function buildCompanyNotificationEmail(
     data.preferredContact && `Preferred Contact Method: ${data.preferredContact}`,
     data.budget && `Budget: ${data.budget}`,
     data.timeline && `Timeline: ${data.timeline}`,
+    ...DETAIL_FIELDS.map(([key, detailLabel]) => data[key] && `${detailLabel}: ${data[key]}`),
     `Submission Date: ${meta.submittedAt}`,
     meta.userAgent && `User Agent: ${meta.userAgent}`,
     "",

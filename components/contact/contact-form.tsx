@@ -20,6 +20,7 @@ import { ProjectFields } from "@/components/contact/project-fields";
 import { SupportFields } from "@/components/contact/support-fields";
 import { CareerFields } from "@/components/contact/career-fields";
 import { InternshipFields } from "@/components/contact/internship-fields";
+import { validateAttachment } from "@/lib/validation/attachment";
 import type { ContactApiResponse } from "@/types/contact";
 
 type ContactFormProps = {
@@ -41,8 +42,31 @@ export function ContactForm({ inquiryType, onInquiryTypeChange }: ContactFormPro
   const [resume, setResume] = useState<File | null>(null);
   const [feedback, setFeedback] = useState("");
 
+  const showProjectFields = PROJECT_INQUIRY_TYPES.includes(inquiryType);
+  const showSupportFields = inquiryType === "technical-support";
+  const showCareerFields = inquiryType === "career";
+  const showInternshipFields = inquiryType === "internship";
+
+  // The API accepts one file, so applications offer only the resume field.
+  const usesResume = showCareerFields || showInternshipFields;
+  const fileToSend = usesResume ? resume : attachment;
+  const fileCheck = validateAttachment(fileToSend);
+  const fileError = fileCheck.valid ? undefined : fileCheck.error;
+
   function handleChange<K extends keyof ContactFormValues>(key: K, value: ContactFormValues[K]) {
     setValues((current) => ({ ...current, [key]: value }));
+  }
+
+  // Only the fields currently on screen are sent, so switching inquiry type never submits stale answers.
+  function visibleDetails(): Record<string, string> {
+    if (showProjectFields) return { budget: values.budget, timeline: values.timeline };
+    if (showSupportFields) return { productName: values.productName, priority: values.priority };
+    if (showCareerFields) return { yearsExperience: values.yearsExperience, careerLinkedin: values.careerLinkedin };
+    if (showInternshipFields) {
+      const { college, degree, graduationYear, portfolio, internLinkedin, whyIntern, skills } = values;
+      return { college, degree, graduationYear, portfolio, internLinkedin, whyIntern, skills: skills.join(", ") };
+    }
+    return {};
   }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -50,7 +74,7 @@ export function ContactForm({ inquiryType, onInquiryTypeChange }: ContactFormPro
     const validation = validateContactForm(values);
     setErrors(validation);
 
-    if (Object.keys(validation).length > 0) {
+    if (Object.keys(validation).length > 0 || fileError) {
       setStatus("error");
       setFeedback("Please check the highlighted fields and try again.");
       return;
@@ -67,11 +91,9 @@ export function ContactForm({ inquiryType, onInquiryTypeChange }: ContactFormPro
     payload.set("subject", values.subject);
     payload.set("message", values.message);
     payload.set("preferredContact", values.preferredContact);
-    payload.set("budget", values.budget);
-    payload.set("timeline", values.timeline);
+    for (const [key, value] of Object.entries(visibleDetails())) payload.set(key, value);
     payload.set("consent", String(values.consent));
 
-    const fileToSend = resume ?? attachment;
     if (fileToSend) payload.set("attachment", fileToSend);
 
     try {
@@ -97,11 +119,6 @@ export function ContactForm({ inquiryType, onInquiryTypeChange }: ContactFormPro
       setFeedback(DEFAULT_ERROR_MESSAGE);
     }
   }
-
-  const showProjectFields = PROJECT_INQUIRY_TYPES.includes(inquiryType);
-  const showSupportFields = inquiryType === "technical-support";
-  const showCareerFields = inquiryType === "career";
-  const showInternshipFields = inquiryType === "internship";
 
   return (
     <form onSubmit={handleSubmit} noValidate className="grid gap-5">
@@ -165,8 +182,8 @@ export function ContactForm({ inquiryType, onInquiryTypeChange }: ContactFormPro
       <AnimatePresence mode="wait" initial={false}>
         {showProjectFields && <ProjectFields key="project" values={values} errors={errors} onChange={handleChange} />}
         {showSupportFields && <SupportFields key="support" values={values} errors={errors} onChange={handleChange} />}
-        {showCareerFields && <CareerFields key="career" values={values} errors={errors} onChange={handleChange} resumeFile={resume} onResumeChange={setResume} />}
-        {showInternshipFields && <InternshipFields key="internship" values={values} errors={errors} onChange={handleChange} resumeFile={resume} onResumeChange={setResume} />}
+        {showCareerFields && <CareerFields key="career" values={values} errors={errors} onChange={handleChange} resumeFile={resume} resumeError={fileError} onResumeChange={setResume} />}
+        {showInternshipFields && <InternshipFields key="internship" values={values} errors={errors} onChange={handleChange} resumeFile={resume} resumeError={fileError} onResumeChange={setResume} />}
       </AnimatePresence>
 
       <FormField label="Subject" htmlFor="subject" required error={errors.subject}>
@@ -223,14 +240,15 @@ export function ContactForm({ inquiryType, onInquiryTypeChange }: ContactFormPro
         </div>
       </FormField>
 
-      <FileUpload
+      {!usesResume && <FileUpload
         label="Attachment"
         id="attachment"
-        accept=".pdf,.doc,.docx,.png,.jpg,.jpeg,.zip"
-        hint="PDF, DOCX, images, or ZIP — up to 10 MB"
+        accept=".pdf,.doc,.docx,.png,.jpg,.jpeg"
+        hint="PDF, Word, JPG, or PNG, up to 5 MB"
         file={attachment}
+        error={fileError}
         onChange={setAttachment}
-      />
+      />}
 
       <label htmlFor="consent" className="flex items-start gap-3 text-sm text-slate-600">
         <input

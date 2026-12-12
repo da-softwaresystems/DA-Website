@@ -1,20 +1,21 @@
 export const siteConfig = {
   name: "DA Software Systems",
   description: "Business automation, software development, and technology consulting from DA Software Systems in Pune.",
-  url: "https://dasoftwaresystems.web.app",
+  url: "https://dasoftwaresystems.com",
   location: "Pune, India",
   tagline: "One Step Ahead...",
-  founded: "2020-09-16",
-  logo: { src: "/images/Logo2.png", alt: "DA Software Systems", width: 174, height: 54 },
+  founded: "2021-09-16",
+  logo: { src: "/images/Logo2.png", alt: "DA Software Systems", width: 463, height: 107 },
   contact: { email: "dasoftwaresystems@gmail.com", phone: "+91 95294 18046", phoneHref: "tel:+919529418046", address: "304, Ganesh Nagar, Wadgaonsheri, Viman Nagar, Pune 411014" },
-  navigation: [{ label: "About", href: "#about" }, { label: "What We Do", href: "#features" }, { label: "Process", href: "#process" }, { label: "Team", href: "#team" }, { label: "Contact", href: "#contact" }],
-  primaryCta: { label: "Start a conversation", href: "#contact" },
+  // Section links are root-relative so they also work from pages other than the home page.
+  navigation: [{ label: "About", href: "/#about" }, { label: "What We Do", href: "/#features" }, { label: "Products", href: "/products" }, { label: "Process", href: "/#process" }, { label: "Team", href: "/team" }, { label: "Contact", href: "/#contact" }],
+  primaryCta: { label: "Start a conversation", href: "/#contact" },
   footerLinks: [{ label: "Privacy policy", href: "/privacy-policy" }, { label: "Account deletion", href: "/account-deletion" }],
 } as const;
 
 export const homeContent = {
   hero: {
-    eyebrow: "Pune, India · Est. 2020",
+    eyebrow: "Pune, India · Est. 2021",
     title: "Engineering software that moves your business forward.",
     description: "DA Software Systems designs, builds, and scales enterprise software, AI applications, and automation platforms for organisations that refuse to stand still.",
     primaryCta: { label: "Start Your Project", href: "#contact" },
@@ -25,13 +26,13 @@ export const homeContent = {
     eyebrow: "About Us",
     title: "Engineering trust, one system at a time.",
     story: [
-      "DA Software Systems was founded in Pune in 2020 with a simple conviction: software should make businesses faster, not slower. What began as a small team solving automation problems for local manufacturers and healthcare providers has grown into a full-stack engineering partner.",
+      "DA Software Systems was founded in Pune in 2021 with a simple conviction: software should make businesses faster, not slower. What began as a small team solving automation problems for local manufacturers and healthcare providers has grown into a full-stack engineering partner.",
       "Today we build enterprise software, AI-powered applications, and cloud infrastructure for organisations across healthcare, transportation, agro-chemical, and beyond — always grounded in the same discipline: understand the business first, then engineer the solution.",
     ],
     mission: "To empower organizations through innovative software, automation, AI, and digital transformation while delivering exceptional quality and long-term value.",
     vision: "To become a globally recognized software engineering company known for innovation, reliability, and customer success.",
     timeline: [
-      { year: "2020", title: "Company Founded", description: "DA Software Systems opens in Pune, delivering our first automation and custom software projects." },
+      { year: "2021", title: "Company Founded", description: "DA Software Systems opens in Pune, delivering our first automation and custom software projects." },
       { year: "2022", title: "Business Growth", description: "Expanded into healthcare and hospital management systems, growing our engineering team and client base." },
       { year: "2024", title: "AI Transformation", description: "Began building AI-powered applications, RAG systems, and intelligent automation for enterprise clients." },
       { year: "Ahead", title: "Future Vision", description: "Scaling into a globally recognised engineering partner, deepening our AI and cloud expertise." },
@@ -84,7 +85,7 @@ export const homeContent = {
       secondaryCta: { label: "View Our Services", href: "#features" },
     },
   },
-  team: { eyebrow: "Our people", title: "Meet the team behind the work.", description: "Our growing team brings practical experience across delivery, engineering, and client service.", members: [{ image: "/images/team/01.jpg", name: "Amit Sonwalkar", role: "Founder and Managing Director" }, { image: "/images/team/03.jpg", name: "Kanahya Kumar", role: "Managing Director" }, { image: "/images/team/00.jpg", name: "Tushar Chaudhari", role: "Lead Software Engineer" }, { image: "/images/team/001.jpg", name: "Prajakta Jadhav", role: "Senior Software Engineer" }, { image: "/images/team/04.jpg", name: "Prerna Dusane", role: "Senior Software Engineer" }] },
+  team: { eyebrow: "Our people", title: "Meet the team behind the work.", description: "Meet the founders who lead DA Software Systems." },
   contact: {
     eyebrow: "Get In Touch",
     title: "Let's Connect",
@@ -99,12 +100,13 @@ export const homeContent = {
       hours: { days: "Monday – Friday", time: "9:30 AM – 6:30 PM IST" },
       responseTime: "Usually within 24 hours",
     },
+    // Icons stay hidden until a real profile URL is set in `href`.
     social: [
-      { label: "LinkedIn", icon: "linkedin", href: "#" },
-      { label: "GitHub", icon: "github", href: "#" },
-      { label: "Instagram", icon: "instagram", href: "#" },
-      { label: "Facebook", icon: "facebook", href: "#" },
-      { label: "X (Twitter)", icon: "x", href: "#" },
+      { label: "LinkedIn", icon: "linkedin", href: "" },
+      { label: "GitHub", icon: "github", href: "" },
+      { label: "Instagram", icon: "instagram", href: "" },
+      { label: "Facebook", icon: "facebook", href: "" },
+      { label: "X (Twitter)", icon: "x", href: "" },
     ],
     whyContact: [
       { icon: "consultation", title: "Free Consultation", description: "Discuss your ideas with our experts." },

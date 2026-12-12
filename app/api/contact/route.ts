@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
-import { parseContactFormData, validateAttachment } from "@/lib/validation/contact.schema";
+import { validateAttachment } from "@/lib/validation/attachment";
+import { parseContactFormData } from "@/lib/validation/contact.schema";
 import { checkRateLimit, getClientIdentifier } from "@/lib/security/rate-limit";
 import { verifyCaptcha } from "@/lib/security/captcha";
 import { sendAutoReply, sendContactNotification } from "@/lib/email/service";
@@ -57,7 +58,7 @@ export async function POST(request: Request) {
   const rawAttachment = attachmentField instanceof File ? attachmentField : null;
   const attachmentCheck = validateAttachment(rawAttachment);
   if (!attachmentCheck.valid) {
-    return json({ ok: false, message: attachmentCheck.error, errors: { message: attachmentCheck.error } }, 400);
+    return json({ ok: false, message: attachmentCheck.error }, 400);
   }
 
   const attachments: EmailAttachment[] = [];

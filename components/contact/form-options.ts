@@ -50,6 +50,7 @@ export const SKILLS = [
   "Other",
 ] as const;
 
+export const MESSAGE_MIN_LENGTH = 10;
 export const MESSAGE_MAX_LENGTH = 1000;
 
 export type ContactFormValues = {
@@ -116,6 +117,7 @@ export function validateContactForm(values: ContactFormValues): FormErrors {
   if (values.phone.trim() && !PHONE_PATTERN.test(values.phone)) errors.phone = "Please enter a valid phone number.";
   if (!values.subject.trim()) errors.subject = "Please add a subject.";
   if (!values.message.trim()) errors.message = "Please tell us a little more.";
+  else if (values.message.trim().length < MESSAGE_MIN_LENGTH) errors.message = `Please tell us a little more (at least ${MESSAGE_MIN_LENGTH} characters).`;
   else if (values.message.length > MESSAGE_MAX_LENGTH) errors.message = `Message must be under ${MESSAGE_MAX_LENGTH} characters.`;
   if (!values.consent) errors.consent = "Please confirm you're okay being contacted.";
 

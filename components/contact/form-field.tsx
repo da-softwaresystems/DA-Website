@@ -21,7 +21,7 @@ export function FormField({ label, htmlFor, required, error, hint, className, ch
         {required && <span className="ml-0.5 text-red-500" aria-hidden="true"> *</span>}
       </label>
       {children}
-      {hint && !error && <p className="text-xs text-slate-400">{hint}</p>}
+      {hint && !error && <p id={`${htmlFor}-hint`} className="text-xs text-slate-400">{hint}</p>}
       {error && (
         <p id={`${htmlFor}-error`} role="alert" className="text-xs font-medium text-red-500">
           {error}

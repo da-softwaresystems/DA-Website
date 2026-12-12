@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { INQUIRY_TYPES, MESSAGE_MAX_LENGTH } from "@/components/contact/form-options";
+import { INQUIRY_TYPES, MESSAGE_MAX_LENGTH, MESSAGE_MIN_LENGTH } from "@/components/contact/form-options";
 
 const INQUIRY_TYPE_VALUES = INQUIRY_TYPES.map((type) => type.value) as [string, ...string[]];
 const PHONE_PATTERN = /^[+]?[\d\s-]{7,15}$/;
@@ -24,11 +24,23 @@ export const contactFormSchema = z.object({
   message: z
     .string()
     .trim()
-    .min(10, "Please tell us a little more (at least 10 characters).")
+    .min(MESSAGE_MIN_LENGTH, `Please tell us a little more (at least ${MESSAGE_MIN_LENGTH} characters).`)
     .max(MESSAGE_MAX_LENGTH, `Message must be under ${MESSAGE_MAX_LENGTH} characters.`),
   preferredContact: optionalTrimmed(40),
   budget: optionalTrimmed(60),
   timeline: optionalTrimmed(60),
+  // Sent only for the inquiry types that show these fields.
+  productName: optionalTrimmed(150),
+  priority: optionalTrimmed(20),
+  yearsExperience: optionalTrimmed(60),
+  careerLinkedin: optionalTrimmed(300),
+  college: optionalTrimmed(200),
+  degree: optionalTrimmed(200),
+  graduationYear: optionalTrimmed(60),
+  skills: optionalTrimmed(300),
+  portfolio: optionalTrimmed(300),
+  internLinkedin: optionalTrimmed(300),
+  whyIntern: optionalTrimmed(2000),
   consent: z.string().refine((value) => value === "true", "Please confirm you're okay being contacted."),
 });
 
@@ -52,6 +64,17 @@ export function parseContactFormData(formData: FormData): ContactParseResult {
     preferredContact: formData.get("preferredContact") ?? "",
     budget: formData.get("budget") ?? "",
     timeline: formData.get("timeline") ?? "",
+    productName: formData.get("productName") ?? "",
+    priority: formData.get("priority") ?? "",
+    yearsExperience: formData.get("yearsExperience") ?? "",
+    careerLinkedin: formData.get("careerLinkedin") ?? "",
+    college: formData.get("college") ?? "",
+    degree: formData.get("degree") ?? "",
+    graduationYear: formData.get("graduationYear") ?? "",
+    skills: formData.get("skills") ?? "",
+    portfolio: formData.get("portfolio") ?? "",
+    internLinkedin: formData.get("internLinkedin") ?? "",
+    whyIntern: formData.get("whyIntern") ?? "",
     consent: formData.get("consent") ?? "",
   };
 
@@ -64,32 +87,4 @@ export function parseContactFormData(formData: FormData): ContactParseResult {
     if (!errors[key]) errors[key] = issue.message;
   }
   return { success: false, errors };
-}
-
-export const ALLOWED_ATTACHMENT_EXTENSIONS = ["pdf", "doc", "docx", "jpg", "jpeg", "png"] as const;
-export const ALLOWED_ATTACHMENT_MIME_TYPES = [
-  "application/pdf",
-  "application/msword",
-  "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-  "image/jpeg",
-  "image/png",
-] as const;
-export const MAX_ATTACHMENT_SIZE_BYTES = 5 * 1024 * 1024;
-
-export type AttachmentValidationResult = { valid: true; file: File | null } | { valid: false; error: string };
-
-export function validateAttachment(file: File | null): AttachmentValidationResult {
-  if (!file || file.size === 0) return { valid: true, file: null };
-
-  const extension = file.name.split(".").pop()?.toLowerCase() ?? "";
-  const hasAllowedExtension = (ALLOWED_ATTACHMENT_EXTENSIONS as readonly string[]).includes(extension);
-  const hasAllowedType = (ALLOWED_ATTACHMENT_MIME_TYPES as readonly string[]).includes(file.type);
-
-  if (!hasAllowedExtension && !hasAllowedType) {
-    return { valid: false, error: "Attachment must be a PDF, DOC, DOCX, JPG, JPEG, or PNG file." };
-  }
-  if (file.size > MAX_ATTACHMENT_SIZE_BYTES) {
-    return { valid: false, error: "Attachment must be 5 MB or smaller." };
-  }
-  return { valid: true, file };
 }
