@@ -12,10 +12,11 @@ type InternshipFieldsProps = {
   errors: FormErrors;
   onChange: <K extends keyof ContactFormValues>(key: K, value: ContactFormValues[K]) => void;
   resumeFile: File | null;
+  resumeError?: string;
   onResumeChange: (file: File | null) => void;
 };
 
-export function InternshipFields({ values, errors, onChange, resumeFile, onResumeChange }: InternshipFieldsProps) {
+export function InternshipFields({ values, errors, onChange, resumeFile, resumeError, onResumeChange }: InternshipFieldsProps) {
   return (
     <motion.div
       initial={{ opacity: 0, height: 0 }}
@@ -52,7 +53,7 @@ export function InternshipFields({ values, errors, onChange, resumeFile, onResum
           <input id="internLinkedin" type="url" className={fieldClass} value={values.internLinkedin} onChange={(event) => onChange("internLinkedin", event.target.value)} placeholder="linkedin.com/in/you" />
         </FormField>
 
-        <FileUpload label="Resume Upload (PDF)" id="internResume" accept=".pdf" hint="PDF, up to 10 MB" file={resumeFile} onChange={onResumeChange} />
+        <FileUpload label="Resume Upload (PDF)" id="internResume" accept=".pdf" hint="PDF, up to 5 MB" file={resumeFile} error={resumeError} onChange={onResumeChange} />
 
         <div className="sm:col-span-2">
           <MultiSelect label="Skills" options={SKILLS} selected={values.skills} onChange={(next) => onChange("skills", next)} />

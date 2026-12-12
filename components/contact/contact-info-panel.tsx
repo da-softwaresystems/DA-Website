@@ -6,7 +6,8 @@ import { BrandIcon } from "@/components/contact/brand-icon";
 import { homeContent, siteConfig } from "@/data/site";
 
 export function ContactInfoPanel() {
-  const { info, social } = homeContent.contact;
+  const { info } = homeContent.contact;
+  const social = homeContent.contact.social.filter((item) => Boolean(item.href));
   const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(siteConfig.contact.address)}`;
 
   return (
@@ -62,7 +63,7 @@ export function ContactInfoPanel() {
           View on Google Maps
         </a>
 
-        <div className="mt-6 flex gap-2.5 border-t border-white/10 pt-6">
+        {social.length > 0 && <div className="mt-6 flex gap-2.5 border-t border-white/10 pt-6">
           {social.map((item) => (
             <motion.a
               key={item.label}
@@ -75,7 +76,7 @@ export function ContactInfoPanel() {
               <BrandIcon brand={item.icon} size={17} />
             </motion.a>
           ))}
-        </div>
+        </div>}
       </div>
     </div>
   );

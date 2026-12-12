@@ -10,10 +10,11 @@ type CareerFieldsProps = {
   errors: FormErrors;
   onChange: <K extends keyof ContactFormValues>(key: K, value: ContactFormValues[K]) => void;
   resumeFile: File | null;
+  resumeError?: string;
   onResumeChange: (file: File | null) => void;
 };
 
-export function CareerFields({ values, errors, onChange, resumeFile, onResumeChange }: CareerFieldsProps) {
+export function CareerFields({ values, errors, onChange, resumeFile, resumeError, onResumeChange }: CareerFieldsProps) {
   return (
     <motion.div
       initial={{ opacity: 0, height: 0 }}
@@ -35,8 +36,9 @@ export function CareerFields({ values, errors, onChange, resumeFile, onResumeCha
           label="Resume / CV"
           id="careerResume"
           accept=".pdf,.doc,.docx"
-          hint="PDF or Word, up to 10 MB"
+          hint="PDF or Word, up to 5 MB"
           file={resumeFile}
+          error={resumeError}
           onChange={onResumeChange}
         />
       </div>

@@ -19,10 +19,9 @@ env:
     availability:
       - RUNTIME
 
-  # Real App Hosting backend URL — used for the contact API's CORS header.
-  # Update this if you later attach a custom domain.
+  # Public site origin — used for the contact API's CORS header.
   - variable: SITE_URL
-    value: https://da-software-systems--dasoftwaresystems-d3c0d.us-central1.hosted.app
+    value: https://dasoftwaresystems.com
     availability:
       - RUNTIME
 

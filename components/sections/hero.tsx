@@ -2,7 +2,7 @@
 
 import { ArrowRight, Cloud, Code2, Cpu, Sparkles } from "lucide-react";
 import { motion } from "framer-motion";
-import { homeContent, siteConfig } from "@/data/site";
+import { homeContent } from "@/data/site";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -13,9 +13,8 @@ const floatingChips = [
   { icon: Sparkles, label: "Enterprise-Grade", className: "right-[6%] bottom-[20%]", duration: 7.5, delay: 1.2 },
 ];
 
-export function Hero() {
+export function Hero({ yearsOfExperience }: Readonly<{ yearsOfExperience: number }>) {
   const { hero } = homeContent;
-  const yearsOfExperience = new Date().getFullYear() - new Date(siteConfig.founded).getFullYear();
 
   const stats = [
     { label: "Years of Experience", value: `${yearsOfExperience}+` },
