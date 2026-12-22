@@ -39,12 +39,12 @@ export const homeContent = {
       people: [
         {
           name: "Amit",
-          role: "Co-Founder & CTO",
+          role: "Co-Founder",
           bio: "Amit leads technical architecture, product engineering, and backend operations at DA Software Systems. Focused on building reliable, scalable solutions, Amit ensures every project is engineered to high performance and quality standards.",
         },
         {
           name: "Yachna",
-          role: "Co-Founder & CEO",
+          role: "Co-Founder",
           bio: "Yachna spearheads client operations, business strategy, and customer success at DA Software Systems. Working closely with clients from onboarding through delivery, Yachna ensures seamless communication, strong partnerships, and measurable business outcomes.",
         },
       ],
