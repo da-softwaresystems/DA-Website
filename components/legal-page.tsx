@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { BrandLogo } from "@/components/brand-logo";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -138,7 +138,7 @@ export function LegalPage({ document }: Readonly<{ document: LegalDocument }>) {
       <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/85 backdrop-blur-xl">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5 lg:px-8">
           <Link href="/" aria-label={`${siteConfig.name} home`}>
-            <Image src={siteConfig.logo.src} alt={siteConfig.logo.alt} width={siteConfig.logo.width} height={siteConfig.logo.height} className="h-9 w-auto sm:h-10" priority />
+            <BrandLogo className="h-10 sm:h-11" />
           </Link>
           <Link href="/" className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-500 transition hover:text-brand">
             <ArrowLeft size={15} aria-hidden="true" />

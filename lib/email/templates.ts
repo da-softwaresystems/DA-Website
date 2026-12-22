@@ -4,7 +4,7 @@ import { escapeHtml, sanitizeHeaderValue, textToHtmlParagraphs } from "@/lib/sec
 
 const BRAND = {
   name: "DA Software Systems",
-  tagline: "One Step Ahead...",
+  tagline: "Engineering Intelligent Solutions",
   primary: "#1173b7",
   primaryDeep: "#07578f",
   ink: "#12233b",
