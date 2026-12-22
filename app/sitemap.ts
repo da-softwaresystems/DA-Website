@@ -5,5 +5,5 @@ export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
-  return ["", "/products", "/team", "/privacy-policy", "/account-deletion"].map((path) => ({ url: `${siteConfig.url}${path}`, lastModified, changeFrequency: "yearly", priority: path === "" ? 1 : 0.5 }));
+  return ["", "/products", "/privacy-policy", "/account-deletion"].map((path) => ({ url: `${siteConfig.url}${path}`, lastModified, changeFrequency: "yearly", priority: path === "" ? 1 : 0.5 }));
 }

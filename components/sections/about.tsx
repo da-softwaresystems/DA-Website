@@ -47,6 +47,29 @@ export function About() {
           ))}
         </div>
 
+        <div className="mx-auto mt-20 max-w-5xl">
+          <h3 className="text-center text-sm font-bold tracking-[0.2em] text-brand uppercase">{about.leadership.title}</h3>
+          <motion.ul
+            className="mt-8 grid gap-6 md:grid-cols-2"
+            variants={listVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-80px" }}
+          >
+            {about.leadership.people.map((person) => (
+              <motion.li
+                key={person.name}
+                variants={itemVariants}
+                className="rounded-3xl border border-slate-200/70 bg-white/70 p-8 shadow-xl shadow-slate-900/[0.03] backdrop-blur-xl"
+              >
+                <p className="text-2xl font-bold tracking-tight text-slate-900">{person.name}</p>
+                <p className="mt-1 font-semibold text-brand">{person.role}</p>
+                <p className="mt-4 text-base leading-7 text-slate-600">{person.bio}</p>
+              </motion.li>
+            ))}
+          </motion.ul>
+        </div>
+
         <motion.ol
           className="relative mt-24 space-y-14 lg:space-y-20"
           variants={listVariants}
