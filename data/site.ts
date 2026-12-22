@@ -12,7 +12,7 @@ export const siteConfig = {
   logo: { src: logoImage.src, alt: "DA Software Systems", width: logoImage.width, height: logoImage.height },
   contact: { email: "dasoftwaresystems@gmail.com", phone: "+91 95294 18046", phoneHref: "tel:+919529418046", address: "304, Ganesh Nagar, Wadgaonsheri, Viman Nagar, Pune 411014" },
   // Section links are root-relative so they also work from pages other than the home page.
-  navigation: [{ label: "About", href: "/#about" }, { label: "What We Do", href: "/#features" }, { label: "Products", href: "/products" }, { label: "Process", href: "/#process" }, { label: "Team", href: "/team" }, { label: "Contact", href: "/#contact" }],
+  navigation: [{ label: "About", href: "/#about" }, { label: "What We Do", href: "/#features" }, { label: "Products", href: "/products" }, { label: "Process", href: "/#process" }, { label: "Contact", href: "/#contact" }],
   primaryCta: { label: "Start a conversation", href: "/#contact" },
   footerLinks: [{ label: "Privacy policy", href: "/privacy-policy" }, { label: "Account deletion", href: "/account-deletion" }],
 } as const;
@@ -33,6 +33,22 @@ export const homeContent = {
       "DA Software Systems was founded in Pune in 2021 with a simple conviction: software should make businesses faster, not slower. What began as a small team solving automation problems for local manufacturers and healthcare providers has grown into a full-stack engineering partner.",
       "Today we build enterprise software, AI-powered applications, and cloud infrastructure for organisations across healthcare, transportation, agro-chemical, and beyond — always grounded in the same discipline: understand the business first, then engineer the solution.",
     ],
+    // First names only, by request: no surnames, photos or personal links on the public site.
+    leadership: {
+      title: "Leadership",
+      people: [
+        {
+          name: "Amit",
+          role: "Co-Founder & CTO",
+          bio: "Amit leads technical architecture, product engineering, and backend operations at DA Software Systems. Focused on building reliable, scalable solutions, Amit ensures every project is engineered to high performance and quality standards.",
+        },
+        {
+          name: "Yachna",
+          role: "Co-Founder & CEO",
+          bio: "Yachna spearheads client operations, business strategy, and customer success at DA Software Systems. Working closely with clients from onboarding through delivery, Yachna ensures seamless communication, strong partnerships, and measurable business outcomes.",
+        },
+      ],
+    },
     mission: "To empower organizations through innovative software, automation, AI, and digital transformation while delivering exceptional quality and long-term value.",
     vision: "To become a globally recognized software engineering company known for innovation, reliability, and customer success.",
     timeline: [
@@ -89,7 +105,6 @@ export const homeContent = {
       secondaryCta: { label: "View Our Services", href: "#features" },
     },
   },
-  team: { eyebrow: "Our people", title: "Meet the team behind the work.", description: "Meet the founders who lead DA Software Systems." },
   contact: {
     eyebrow: "Get In Touch",
     title: "Let's Connect",
