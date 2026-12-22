@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { BrandLogo } from "@/components/brand-logo";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
@@ -14,7 +14,7 @@ export function SiteHeader() {
   return <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 backdrop-blur">
     <nav className="mx-auto flex h-18 max-w-6xl items-center justify-between px-5 lg:px-8" aria-label="Main navigation">
       <Link href="/" className="flex items-center" aria-label={`${siteConfig.name} home`}>
-        <Image {...siteConfig.logo} alt={siteConfig.logo.alt} className="h-11 w-auto" priority />
+        <BrandLogo className="h-12" />
       </Link>
       <div className="hidden items-center gap-7 lg:flex">
         {siteConfig.navigation.map(({ label, href }) => <Link key={href} href={href} aria-current={current(href)} className="text-sm font-medium text-slate-600 transition hover:text-brand aria-[current=page]:text-brand">{label}</Link>)}

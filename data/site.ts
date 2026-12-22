@@ -3,9 +3,9 @@ export const siteConfig = {
   description: "Business automation, software development, and technology consulting from DA Software Systems in Pune.",
   url: "https://dasoftwaresystems.com",
   location: "Pune, India",
-  tagline: "One Step Ahead...",
+  tagline: "Engineering Intelligent Solutions",
   founded: "2021-09-16",
-  logo: { src: "/images/Logo2.png", alt: "DA Software Systems", width: 463, height: 107 },
+  logo: { src: "/images/da-logo.png", alt: "DA Software Systems", width: 573, height: 256 },
   contact: { email: "dasoftwaresystems@gmail.com", phone: "+91 95294 18046", phoneHref: "tel:+919529418046", address: "304, Ganesh Nagar, Wadgaonsheri, Viman Nagar, Pune 411014" },
   // Section links are root-relative so they also work from pages other than the home page.
   navigation: [{ label: "About", href: "/#about" }, { label: "What We Do", href: "/#features" }, { label: "Products", href: "/products" }, { label: "Process", href: "/#process" }, { label: "Team", href: "/team" }, { label: "Contact", href: "/#contact" }],
