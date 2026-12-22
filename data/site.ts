@@ -1,3 +1,7 @@
+import logoImage from "@/assets/images/da-logo.png";
+
+// The logo is imported so the build serves it from /_next/static/media; a file in
+// public/ added after the first deploy was not served by the live host.
 export const siteConfig = {
   name: "DA Software Systems",
   description: "Business automation, software development, and technology consulting from DA Software Systems in Pune.",
@@ -5,7 +9,7 @@ export const siteConfig = {
   location: "Pune, India",
   tagline: "Engineering Intelligent Solutions",
   founded: "2021-09-16",
-  logo: { src: "/images/da-logo.png", alt: "DA Software Systems", width: 573, height: 256 },
+  logo: { src: logoImage.src, alt: "DA Software Systems", width: logoImage.width, height: logoImage.height },
   contact: { email: "dasoftwaresystems@gmail.com", phone: "+91 95294 18046", phoneHref: "tel:+919529418046", address: "304, Ganesh Nagar, Wadgaonsheri, Viman Nagar, Pune 411014" },
   // Section links are root-relative so they also work from pages other than the home page.
   navigation: [{ label: "About", href: "/#about" }, { label: "What We Do", href: "/#features" }, { label: "Products", href: "/products" }, { label: "Process", href: "/#process" }, { label: "Team", href: "/team" }, { label: "Contact", href: "/#contact" }],
