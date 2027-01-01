@@ -1,4 +1,5 @@
 import logoImage from "@/assets/images/da-logo.png";
+import shareImage from "@/assets/images/da-logo-share.png";
 
 // The logo is imported so the build serves it from /_next/static/media; a file in
 // public/ added after the first deploy was not served by the live host.
@@ -10,6 +11,8 @@ export const siteConfig = {
   tagline: "Engineering Intelligent Solutions",
   founded: "2021-09-16",
   logo: { src: logoImage.src, alt: "DA Software Systems", width: logoImage.width, height: logoImage.height },
+  // On white, for link previews and search engines: some of them show a transparent picture on black.
+  shareLogo: { src: shareImage.src, alt: "DA Software Systems", width: shareImage.width, height: shareImage.height },
   contact: { email: "dasoftwaresystems@gmail.com", phone: "+91 95294 18046", phoneHref: "tel:+919529418046", address: "304, Ganesh Nagar, Wadgaonsheri, Viman Nagar, Pune 411014" },
   // Section links are root-relative so they also work from pages other than the home page.
   navigation: [{ label: "About", href: "/#about" }, { label: "What We Do", href: "/#features" }, { label: "Products", href: "/products" }, { label: "Process", href: "/#process" }, { label: "Contact", href: "/#contact" }],
