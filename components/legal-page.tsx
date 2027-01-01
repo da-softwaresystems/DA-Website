@@ -129,8 +129,8 @@ function Section({ section, index, subject }: Readonly<{ section: LegalSection; 
 }
 
 export function LegalPage({ document }: Readonly<{ document: LegalDocument }>) {
-  const { eyebrow, title, subtitle, effectiveDate, intro, sections, cta } = document;
-  const subject = encodeURIComponent(`${title} — Study Library Manager`);
+  const { product, footerLinks = siteConfig.footerLinks, eyebrow, title, subtitle, effectiveDate, intro, sections, cta } = document;
+  const subject = encodeURIComponent(`${title} — ${product}`);
   const mailto = `mailto:${siteConfig.contact.email}?subject=${subject}`;
 
   return (
@@ -217,7 +217,7 @@ export function LegalPage({ document }: Readonly<{ document: LegalDocument }>) {
         <div className="mx-auto flex max-w-6xl flex-col gap-5 px-5 py-8 text-sm text-slate-400 sm:flex-row sm:items-center sm:justify-between lg:px-8">
           <p>Copyright {new Date().getFullYear()} {siteConfig.name}. All rights reserved.</p>
           <div className="flex gap-5">
-            {siteConfig.footerLinks.map((link) => (
+            {footerLinks.map((link) => (
               <Link key={link.href} href={link.href} className="hover:text-white">{link.label}</Link>
             ))}
           </div>
