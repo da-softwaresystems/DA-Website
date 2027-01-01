@@ -29,6 +29,10 @@ export type LegalSection = {
 };
 
 export type LegalDocument = {
+  /** The app the page is about; named in the subject of the emails the page opens. */
+  product: string;
+  /** The product's own legal pages, in place of the site's footer links. */
+  footerLinks?: readonly { label: string; href: string }[];
   eyebrow: string;
   title: string;
   subtitle: string;
@@ -41,6 +45,7 @@ export type LegalDocument = {
 const supportEmail = "dasoftwaresystems@gmail.com";
 
 export const privacyPolicy: LegalDocument = {
+  product: "Study Library Manager",
   eyebrow: "Legal",
   title: "Privacy Policy",
   subtitle: "Study Library Manager application",
@@ -181,6 +186,7 @@ export const privacyPolicy: LegalDocument = {
 };
 
 export const accountDeletion: LegalDocument = {
+  product: "Study Library Manager",
   eyebrow: "Legal",
   title: "Account Deletion Request",
   subtitle: "Study Library Manager application",
