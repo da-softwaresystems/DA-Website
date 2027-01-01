@@ -9,7 +9,7 @@ const organizationJsonLd = {
   "@type": "Organization",
   name: siteConfig.name,
   url: siteConfig.url,
-  logo: `${siteConfig.url}${siteConfig.logo.src}`,
+  logo: `${siteConfig.url}${siteConfig.shareLogo.src}`,
   description: siteConfig.description,
   foundingDate: siteConfig.founded.slice(0, 4),
   email: siteConfig.contact.email,
